@@ -7,8 +7,8 @@ import (
 	"github.com/sunnysystems/scopeward/internal/model"
 )
 
-// TestVolumeCurve pins the published curve. These four numbers appear in the
-// score model spec and in docs/scoring.md, so an adopter can recompute a weight
+// TestVolumeCurve pins the published curve with examples from the score model
+// spec and docs/scoring.md, so an adopter can recompute a weight
 // by hand and get what the tool got. Changing them is a model change, not a
 // refactor.
 func TestVolumeCurve(t *testing.T) {
@@ -18,7 +18,9 @@ func TestVolumeCurve(t *testing.T) {
 	}{
 		{0, 1.00},     // a check that never set Volume
 		{1, 1.00},     // one item: exactly the old weight
+		{2, 1.25},     // the first doubling adds a quarter of the base weight
 		{10, 1.83},    //
+		{16, 2.00},    // four doublings reach twice the base weight
 		{99, 2.66},    //
 		{256, 3.00},   // the cap, first reached here
 		{99999, 3.00}, // and never exceeded
